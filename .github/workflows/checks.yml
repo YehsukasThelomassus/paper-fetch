@@ -5,6 +5,7 @@ permissions:
 jobs:
   checks:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -14,5 +15,11 @@ jobs:
         with:
           persist-credentials: false
       - run: python -B -m unittest discover -s tests -v
-      - run: python -m pip install . --no-deps
-      - run: python -I -m paper_fetch plan 10.1234/fixture
+      - name: Test the installed package in an isolated environment
+        shell: bash
+        run: |
+          python -m venv .venv
+          exe=.venv/bin/python
+          if [ -f .venv/Scripts/python.exe ]; then exe=.venv/Scripts/python.exe; fi
+          "$exe" -m pip install . --no-deps
+          "$exe" -I -m paper_fetch plan 10.1234/fixture
