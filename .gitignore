@@ -21,3 +21,16 @@ private/
 records/
 local/
 workspace/
+
+# Local secrets, exported databases and editor state
+*.p12
+*.pfx
+*.db
+*.db-*
+*.sqlite3-*
+.git-credentials
+.claude/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
